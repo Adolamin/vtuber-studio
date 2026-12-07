@@ -1,26 +1,26 @@
-# Solo VTuber Studio: an AI Bot Team + VNyan Interaction Engine
+# Solo Creator Studio: an AI Bot Team + 3D Avatar Interaction Engine
 
-I'm a solo VTuber who streams horror games, VRChat, reactions and variety. This repo documents two things I've built:
+I'm a solo live creator who streams games, reactions and variety. This repo documents two things I've built:
 
-1. **A VNyan interaction engine**: three years of hand-built node logic that lets chat physically interact with my avatar.
+1. **A 3D Avatar interaction engine**: three years of hand-built node-based logic that lets chat physically interact with my avatar.
 2. **An AI bot team built with Grok Bot**: a set of agents that run the content side of my channel, so one person works like a small studio.
 
 ---
 
-## 1. VNyan Interaction Engine (~3 years)
+## 1. 3D Avatar Interaction Engine (~3 years)
 
-[VNyan](https://suvidriel.itch.io/vnyan) is VTuber software with a visual node-graph system. Over three years I've built a large interactive engine on top of it.
+The 3D Avatar Engine is live-avatar software with a visual node-based logic system. Over three years I've built a large interactive engine on top of it.
 
-**Scale:** 119 node graphs, wired together through shared triggers and parameters. When I started the optimization work it was about 12,800 nodes, and it has grown since.
+**Scale:** 100+ logic graphs, wired together through shared triggers and parameters. When I started the optimization work it was over ten thousand nodes, and it has grown since.
 
 **Systems**
-- **Zelda-style health system.** Quarter hearts, up to 12 containers. Poison spreads black hearts, a Gold Health cleanse clears them, a fairy revives me, and respawning restores a 3-heart minimum. There's a low-health warning beep, and heart pieces and containers drop from throws at set odds.
-- **Throwables and physics.** Zelda item throws, pillow throws, a bonk hammer, a truck hit, and more.
-- **Roulettes.** A channel-point roulette and a gift, bit and tip roulette that chain into MMD dances and timed effects.
-- **Avatar system.** Swaps between multiple models (chibi, costume and helmet variants), outfit, hat and clothing toggles, and idle ear animations.
-- **Live integrations.** Hype train reactions, Crowd Control, TTS and gamepad logic.
-- **External control.** Streamer.bot and a Stream Deck send websocket commands into VNyan.
-- **Panic pause.** One Stream Deck press holds new chat-triggered effects in a queue, and a second press replays them in order, so a live moment can be handled without losing viewers' redeems.
+- **Heart-based health system.** Quarter hearts, up to 12 containers. Poison spreads black hearts, a Gold Health cleanse clears them, a fairy revives me, and respawning restores a 3-heart minimum. There's a low-health warning beep, and heart pieces and containers drop from throws at set odds.
+- **Throwables and physics.** Item throws, pillow throws, a bonk hammer, a truck hit, and more.
+- **Roulettes.** A viewer-reward roulette and a gift, bit and tip roulette that chain into character dances and timed effects.
+- **Avatar system.** Swaps between multiple models (chibi, costume and helmet variants), outfit, hat and clothing toggles, and idle animations.
+- **Live integrations.** Community milestone reactions, audience game-control, TTS and gamepad logic.
+- **External control.** A stream automation tool and a control deck send websocket commands into the avatar engine.
+- **Panic pause.** One control-deck press holds new chat-triggered effects in a queue, and a second press replays them in order, so a live moment can be handled without losing viewers' redeems.
 - **Death effects.** Extra effects that play when my avatar's health runs out.
 
 **AI-assisted maintenance (with Grok Bot)**
@@ -29,21 +29,21 @@ A dedicated agent maintains and improves the engine under one hard rule: **optim
 
 *What it has done*
 - Removed a duplicate model load at startup.
-- Rebuilt the heart system and checked it against a **135-scenario simulation**, with every scenario passing.
+- Rebuilt the heart system and checked it against **over 100 simulated scenarios**, with every scenario passing.
 - Diagnosed freezes on model load.
 - Reviewed the roulette, size-change, throw and bit-throw systems one at a time, fixing double-firing commands, timing glitches and dead branches, and replaying each system's behavior in simulation before and after.
-- Found a class of settings that VNyan silently resets when a graph is saved, fixed the effects it affected, and added an automatic check that flags any new occurrence.
-- Tidied the layout of all 119 graphs: grouped blocks, node colors by role, and a short plain-English legend note in each graph. This pass was checked to change positions, colors and notes only, so there is no behavior change.
-- Keeps a plain-English map of every graph and a short rulebook per system (what it does for viewers, which names other systems depend on, and what must never change), so each new session starts from verified knowledge instead of guesses.
+- Found a class of settings that the avatar engine silently resets when a logic graph is saved, fixed the effects it affected, and added an automatic check that flags any new occurrence.
+- Tidied the layout of all 100+ logic graphs: grouped blocks, node colors by role, and a short plain-English legend note in each graph. This pass was checked to change positions, colors and notes only, so there is no behavior change.
+- Keeps a plain-English map of every logic graph and a short rulebook per system (what it does for viewers, which names other systems depend on, and what must never change), so each new session starts from verified knowledge instead of guesses.
 - Builds new features, such as panic pause, only as separate prototypes that wait for my approval.
 
 *How changes are verified*
-- **Graph validator:** checks file format, schema, wiring and IDs, and confirms that every name something outside the graph depends on is unchanged.
-- **Cross-graph link checker:** swaps each edit into the full set of live graphs and fails on any new broken link between graphs, then lists every other graph that connects to the edited ones for re-testing.
+- **Logic-graph validator:** checks file format, schema, wiring and IDs, and confirms that every name something outside the graph depends on is unchanged.
+- **Cross-graph link checker:** swaps each edit into the full set of live logic graphs and fails on any new broken link between graphs, then lists every other graph that connects to the edited ones for re-testing.
 - **Simulation scenarios:** a runtime simulator plays the old and new versions of a system through the same scenarios and compares their behavior. Each system has its own suite, and every scenario must pass.
 - **A/B equivalence checks:** with a new feature switched off, the simulated behavior has to match the original exactly.
 - **Read-only audits:** a loose-ends report and a lint pass find unused or suspicious pieces, but nothing is removed without asking me, since an external tool may still use it.
-- **Safe install flow:** a full backup first, edits built in a separate copy, a review step where I see what changed, and nothing swapped in until I say yes and VNyan is closed. Each install is recorded, with a rollback ready.
+- **Safe install flow:** a full backup first, edits built in a separate copy, a review step where I see what changed, and nothing swapped in until I say yes and the avatar engine is closed. Each install is recorded, with a rollback ready.
 
 ---
 
@@ -64,8 +64,8 @@ Each bot has one job and its own rules, and hands work to the next one.
 ### Stream tech and PC
 | Bot | What it does |
 |---|---|
-| **VNyan Tech** | Maintains and documents the interaction engine above. |
-| **Stream Tech** | Maps the stream stack outside VNyan (OBS, Streamer.bot, Stream Deck) and checks cross-app names before anything is renamed. It also keeps a ledger classifying every stream sound as safe, risky or unsure for copyright, so alerts don't cost me a claim. |
+| **Avatar Engine Tech** | Maintains and documents the interaction engine above. |
+| **Stream Tech** | Maps the stream stack outside the avatar engine (streaming software, a stream automation tool, a control deck) and checks cross-app names before anything is renamed. It also keeps a ledger classifying every stream sound as safe, risky or unsure for copyright, so alerts don't cost me a claim. |
 | **Video Cutout Pipeline** | A helper-agent pipeline that cuts characters out of short video clips for meme edits (see below). |
 | **VOD Organizer** | Sorts hundreds of VODs across three drives into per-game folders by identifying games from still frames. It keeps original dates, logs every move to CSV for undo, and never deletes anything. |
 | **PC Care** | Read-only health and security checks on my Windows PC. |
